@@ -1,0 +1,8 @@
+Bootstrap: docker
+From: nvidia/cuda:12.9.1-cudnn-devel-ubuntu24.04
+
+%environment
+    export PATH=/root/.local/bin:$PATH
+
+%post
+    apt-get update && apt-get install -y git curl ffmpeg && curl -LsSf https://astral.sh/uv/install.sh | sh
